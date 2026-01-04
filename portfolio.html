@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuzam Farhat N - Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. SETUP GLOBAL DENGAN TEMA iOS DARK --- */
+        :root {
+            --bg-color: #000000;
+            --text-color: #f5f5f7;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- 2. BACKGROUND iOS DARK MODE --- */
+        .ios-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                linear-gradient(135deg, #000000 0%, #0a0a0a 100%),
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.02) 0%, transparent 30%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.01) 0%, transparent 60%);
+            background-blend-mode: normal, screen, screen, screen;
+        }
+
+        /* Efek grid OLED pixel sangat halus */
+        .ios-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        /* Efek cahaya bergerak dari pojok kanan atas */
+        .ios-background::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(
+                ellipse at 80% 20%,
+                rgba(255, 255, 255, 0.08) 0%,
+                transparent 70%
+            );
+            animation: floatLight 15s infinite alternate ease-in-out;
+            pointer-events: none;
+            filter: blur(60px);
+        }
+
+        @keyframes floatLight {
+            0% {
+                transform: translate(0%, 0%) rotate(0deg);
+            }
+            100% {
+                transform: translate(5%, 5%) rotate(5deg);
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        /* --- 3. HERO SECTION DENGAN GLASS MORPHISM --- */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 0;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            width: 100%;
+            position: relative;
+        }
+
+        /* BAGIAN KIRI */
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-name {
+            font-size: 5.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+            color: #fff; 
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 60px rgba(255, 255, 255, 0.4);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+        }
+
+        /* BAGIAN KANAN DENGAN GLASS CARD */
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            max-width: 100%;
+            width: 100%;
+            background: rgba(28, 28, 30, 0.6);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero-right:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-right::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .hero-role {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #f5f5f7;
+            margin-bottom: 20px;
+            white-space: normal;
+            line-height: 1.4;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: #aeaeb2;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* --- 4. TOMBOL DENGAN EFEK iOS --- */
+        .ios-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            background: linear-gradient(135deg, #3a3a3c, #2c2c2e);
+            border: none;
+            border-radius: 12px;
+            color: #f5f5f7;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            gap: 10px;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            min-width: 160px;
+        }
+
+        .ios-button:hover {
+            background: linear-gradient(135deg, #48484a, #3a3a3c);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .ios-button:active {
+            transform: translateY(0);
+        }
+
+        .ios-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .ios-button:hover::after {
+            opacity: 1;
+        }
+
+        /* --- 5. PORTFOLIO SECTION DENGAN EFEK ZOOM HALUS --- */
+        .portfolio-section {
+            padding-top: 0;
+            padding-bottom: 80px;
+            position: relative;
+        }
+        
+        /* Image Stack Container */
+        .image-stack {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(28, 28, 30, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 2;
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* Individual images with subtle zoom effect */
+        .image-stack img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transform-origin: center;
+            will-change: transform, filter;
+        }
+
+        .image-stack img:last-child {
+            border-bottom: none;
+        }
+
+        /* Subtle and smooth zoom effect on hover */
+        .image-stack img:hover {
+            transform: scale(1.03);
+            filter: brightness(1.05) contrast(1.02);
+            z-index: 5;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Smooth transition for adjacent images */
+        .image-stack img:hover + img {
+            transform: translateY(5px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- 6. FOOTER DENGAN GLASS EFFECT --- */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #8e8e93;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+            background: rgba(28, 28, 30, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* --- 7. RESPONSIVE DESIGN --- */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 100%;
+                padding: 0 25px;
+            }
+            
+            .hero-name {
+                font-size: 4.5rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero-section { 
+                min-height: auto;
+                padding: 80px 0 40px;
+            }
+            .hero-grid { 
+                grid-template-columns: 1fr; 
+                gap: 40px; 
+            }
+            .hero-left { 
+                text-align: center;
+            }
+            .hero-right { 
+                padding: 30px;
+            }
+            .hero-name { 
+                font-size: 3.5rem; 
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .ios-button {
+                padding: 14px 28px;
+                font-size: 0.95rem;
+                min-width: 140px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero-name {
+                font-size: 2.8rem;
+            }
+            
+            .hero-role {
+                font-size: 1.3rem;
+            }
+            
+            .hero-desc {
+                font-size: 1rem;
+            }
+            
+            .ios-button {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+                min-width: 130px;
+            }
+            
+            .image-stack {
+                border-radius: 16px;
+            }
+        }
+
+        /* --- 8. UTILITY CLASSES --- */
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .mt-20 { margin-top: 20px; }
+        .mt-30 { margin-top: 30px; }
+        .mb-20 { margin-bottom: 20px; }
+        .text-center { text-align: center; }
+        .flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .items-center { align-items: center; }
+    </style>
+</head>
+<body>
+
+    <!-- Background dengan efek iOS -->
+    <div class="ios-background"></div>
+    
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-grid">
+                
+                <div class="hero-left">
+                    <h1 class="hero-name">Chuzam<br>Farhat N</h1>
+                    
+                    <div class="hero-buttons">
+                        <a href="https://instagram.com/still.zam/" target="_blank" class="ios-button">
+                            Instagram
+                        </a>
+                        <a href="mailto:numeral.zam@gmail.com" class="ios-button">
+                            Email Me
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-right">
+                    <h2 class="hero-role">Graphic Designer & Visual Storyteller</h2>
+                    
+                    <p class="hero-desc">
+                        Saya menciptakan desain visual yang bercerita dan memikat audiens. 
+                        Scroll ke bawah untuk melihat karya saya selengkapnya.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section class="portfolio-section">
+            <!-- Image Stack -->
+            <div class="image-stack">
+                 <img src="https://private-user-images.githubusercontent.com/252808084/531670465-8f85a376-4508-445a-9aad-9a0a9f37ae59.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc0OTUwMzEsIm5iZiI6MTc2NzQ5NDczMSwicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjcwNDY1LThmODVhMzc2LTQ1MDgtNDQ1YS05YWFkLTlhMGE5ZjM3YWU1OS5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwMjQ1MzFaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1mNmFiMDJjM2VjYWM2MTgxZjc5YTIwZjM3YTRhNDA2OGQxYWQ0MGFjMTZiMGVlMzFjYWFlNTZjMDUwNDc1MWFmJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.OcV6tPAKbABps2iEKE_c7gz09Ujf0tS6m9TQYWAZHGI" alt="Portfolio 1">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531671271-188c856c-d2c2-4cff-8f22-7a17d1ec7d6f.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc0OTUwODksIm5iZiI6MTc2NzQ5NDc4OSwicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjcxMjcxLTE4OGM4NTZjLWQyYzItNGNmZi04ZjIyLTdhMTdkMWVjN2Q2Zi5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwMjQ2MjlaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1iZDk4M2YyYzI5M2JhNmJhZTc3NDFiMDlkMGU0MDM3M2RjYTUzZWUxYWZkYzMwMWIwYjhiYzVkMDNlMDMzZTkxJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.rX8-WvoegJ54yCqahNrWYN24q6W8saDv9GIZBQXy3Qo" alt="Portfolio 2">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531671553-7eabba82-666f-4a22-97d3-8cb9b121c175.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc0OTUxMTIsIm5iZiI6MTc2NzQ5NDgxMiwicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjcxNTUzLTdlYWJiYTgyLTY2NmYtNGEyMi05N2QzLThjYjliMTIxYzE3NS5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwMjQ2NTJaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT05MzY2MmZmOTRhZTUyZDdkOTU4NTExMDg4OTg2ODJiYjM0Yzc0OWExYWRkYTNiZGM4ZDQ3YWNiNjgzNGI2MWJkJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.vfYVFscMfhwRBMaQVUk3E9mJXjo_thC6-UloGVPMle0" alt="Portfolio 3">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531671700-6e192235-17e1-4ded-97de-abdd21c7792d.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc0OTUyNTYsIm5iZiI6MTc2NzQ5NDk1NiwicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjcxNzAwLTZlMTkyMjM1LTE3ZTEtNGRlZC05N2RlLWFiZGQyMWM3NzkyZC5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwMjQ5MTZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1hNTZlNTA3N2ExOTE5MmE3NDJiMjY5OTVmNGJkNGExYTNlZjY2YjAzNzNjOTFlNjFmODFjMWExNmFmZWI0NGRiJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.suC37fBpvYn_XDQlc5nYqucYdJFYNBOByBXPbrRLVZs" alt="Portfolio 4">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531671963-b6a4f8e2-1cdd-4543-a3a6-11825cad6063.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc0OTUyNzcsIm5iZiI6MTc2NzQ5NDk3NywicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjcxOTYzLWI2YTRmOGUyLTFjZGQtNDU0My1hM2E2LTExODI1Y2FkNjA2My5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwMjQ5MzdaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1hOWI1YTRhYjU5MjMyNTljMGJlMTdhZjNiNTU1MzEzNzFmNTU4YzQ2MTdiMGYyMjNhZmI4NGRhNGVmY2NmOWY5JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.jk6l_l6gn8WNWsEu2pZeea3hxtVPrhT4U5E3aPXzOdU" alt="Portfolio 5">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531672125-594a637c-2939-475c-b136-9f2829a480a7.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc1MDU2NDgsIm5iZiI6MTc2NzUwNTM0OCwicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjcyMTI1LTU5NGE2MzdjLTI5MzktNDc1Yy1iMTM2LTlmMjgyOWE0ODBhNy5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwNTQyMjhaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT05MmIwMzg4NmYwMmU0OTM5OTU2OTUwM2JmYzZjMzdlMjE3MDYzZTM0ZDU0NzRjOGM0MzEyOGQ1YzhlM2NmZDY3JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.OYeZ9SntdPxWAyOAWCPstTly5OgJ4gmtw7aPN9PbLFE" alt="Portfolio 6">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531672188-caacf858-c351-4399-8ada-9521f0e7c857.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc0OTU0NjMsIm5iZiI6MTc2NzQ5NTE2MywicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjcyMTg4LWNhYWNmODU4LWMzNTEtNDM5OS04YWRhLTk1MjFmMGU3Yzg1Ny5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwMjUyNDNaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT0zZTljMGFmODY1NWQ0YmVmMGE3MDQwNGJkNjVhMjQyNGNlZjJkMWI0ZjY2ZjFkZjM3YzQxZTQyMmMzMzZkM2NlJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.JGxeWDUHjbzEEMF6wn0P5zrWPBPR-_mEWmIJ0ZFL1NQ" alt="Portfolio 7">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531672334-c910ef39-6e33-4af9-8ad5-8bcc0b1c2d52.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc1MDU1NTksIm5iZiI6MTc2NzUwNTI1OSwicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjcyMzM0LWM5MTBlZjM5LTZlMzMtNGFmOS04YWQ1LThiY2MwYjFjMmQ1Mi5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwNTQwNTlaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1kOTgxMTRkYzEyZGE2MmE3MDI1M2YwMjE3MGE4OWNjZDI2ZTQ2NDdjZjljZmZiNWI3MmM4ZGZhODc5YzI3N2ViJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.REukUe2662lkcfNbRxsZAGJIxCyP0SL2RLsyjaJcGIA">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531672562-eaf31227-9225-4809-acb7-01c1629ff4ec.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc1MDU3MjYsIm5iZiI6MTc2NzUwNTQyNiwicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjcyNTYyLWVhZjMxMjI3LTkyMjUtNDgwOS1hY2I3LTAxYzE2MjlmZjRlYy5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwNTQzNDZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1hMWU1NGY3ZDQ1YTMxMWM1ZmVmODBjMDlhZTdiNWQ3OTYxZjhjZGU2ZTIyM2YyZDBkNDNjZTljZmQzMDMxOWNjJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.T0_D4cm71hdXpbnCfjvOvYS76qS6WyrbmZOeXmqKxyA" alt="Portfolio 9">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531673079-a33a744c-8ff7-4c75-a48d-226265550872.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc1MDU3NzEsIm5iZiI6MTc2NzUwNTQ3MSwicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjczMDc5LWEzM2E3NDRjLThmZjctNGM3NS1hNDhkLTIyNjI2NTU1MDg3Mi5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwNTQ0MzFaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1mMzIyNDUzYzA4ZjE3ZjQxNDVhNTQ1ZjkxOWMwYzNmMzE0MzFlZDRiMTQxZmM0YmNiMWJmYTZlZmUxOGIyMGNhJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.AIQyY4U7wkwKoGWHAVf_3afjB8n5avBi-_uAnc9ar00" alt="Portfolio 10">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531673197-a272d5bf-fe59-4faf-9eaf-492cbe1d6088.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc1MDU4MDAsIm5iZiI6MTc2NzUwNTUwMCwicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjczMTk3LWEyNzJkNWJmLWZlNTktNGZhZi05ZWFmLTQ5MmNiZTFkNjA4OC5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwNTQ1MDBaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1lNWNkZWEyZTM0ODAxNDY0ZmE2N2ZlY2VlODYyZWZmZWY1ZjQ4YWQyNTM4NGRiODlhOTA3NTJlNDFiNzk3ZGU2JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.1GYsWR72RGNtAoDVZDzt847F8aX2Xtx5O4TD37B8Rig" alt="Portfolio 11">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531673273-99d75cbb-a993-4a3c-9973-b0bb63ef03ca.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc1MDU4MTgsIm5iZiI6MTc2NzUwNTUxOCwicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjczMjczLTk5ZDc1Y2JiLWE5OTMtNGEzYy05OTczLWIwYmI2M2VmMDNjYS5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwNTQ1MThaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT03MmFkNjFjYzM4Yjg2YTUzZjBlMGI3NThiZTJhZDA2ODlkMTA0MTgwMTE4MjEyOTliNWY5OTIyNTQ5MWJlNDRkJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.SmzkmdiCPJmFf6KEgbi8ROO10H7OFKO_noEwn9Eirdc" alt="Portfolio 12">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531673351-90bf7d38-844f-4cad-9b3d-51df02025589.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc1MDU4NDMsIm5iZiI6MTc2NzUwNTU0MywicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjczMzUxLTkwYmY3ZDM4LTg0NGYtNGNhZC05YjNkLTUxZGYwMjAyNTU4OS5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwNTQ1NDNaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT0yZDZjNzJkZjcxNDgxZmUyMGU5NzJlYjRlNjNlNzRlNTcwMjk1ODI2ZWNiNjAwNjcyMGQ4NGQ5ZWUwNDRjYTIxJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.a0-x3plVfqPeG0pRj7etCkiRqF_3VrotgnDqHDpTehI" alt="Portfolio 13">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531673429-aaa1052f-f55b-49af-bf86-f6a9d477fba9.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc1MDU4NjEsIm5iZiI6MTc2NzUwNTU2MSwicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjczNDI5LWFhYTEwNTJmLWY1NWItNDlhZi1iZjg2LWY2YTlkNDc3ZmJhOS5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwNTQ2MDFaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT01ZTg5ZDYwY2Y0NWQ2N2FhZDJjNGQ1ODYwNWEyNzE3YWI3NjE2MjM5ZjdlYmM1NzY0MDg4Y2Y0OGFiOTYyMzRjJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.8OCs6U2dk7MydZzkKuGzRXveWB6438JKIQKCkwoOWoA" alt="Portfolio 14">
+                
+                <img src="https://private-user-images.githubusercontent.com/252808084/531673506-f57516c2-900d-4d76-99ec-47cebb6f6dfc.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Njc1MDU4ODcsIm5iZiI6MTc2NzUwNTU4NywicGF0aCI6Ii8yNTI4MDgwODQvNTMxNjczNTA2LWY1NzUxNmMyLTkwMGQtNGQ3Ni05OWVjLTQ3Y2ViYjZmNmRmYy5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwMTA0JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDEwNFQwNTQ2MjdaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1kM2QxNjI0MTg5Nzk3MzIyODk5Nzg3ZWY1NGYzNzE3ZGRmYThkODIwMDRiZWE1ZDBjNDYzYzE0YzljYzYwYzFlJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.BzuOfSUKkJ5yVVZGpNbWurAXP7BysHnNTxqSD3WxxS0" alt="Portfolio 15">
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Chuzam. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Enhanced interactive effects for buttons
+        document.querySelectorAll('.ios-button').forEach(button => {
+            button.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                
+                this.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.1) 0%, transparent 70%), linear-gradient(135deg, #3a3a3c, #2c2c2e)`;
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.background = 'linear-gradient(135deg, #3a3a3c, #2c2c2e)';
+            });
+        });
+
+        // Enhanced hover effects for glass cards
+        document.querySelectorAll('.hero-right').forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // Add dynamic highlight based on mouse position
+                const glow = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 255, 255, 0.05) 0%, transparent 80%)`;
+                this.style.background = `rgba(28, 28, 30, 0.6), ${glow}`;
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.background = 'rgba(28, 28, 30, 0.6)';
+            });
+        });
+
+        // Subtle and smooth zoom effect for portfolio images
+        document.querySelectorAll('.image-stack img').forEach(img => {
+            img.addEventListener('mouseenter', function(e) {
+                // Smooth and subtle zoom effect
+                this.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                this.style.transform = 'scale(1.03)';
+                this.style.filter = 'brightness(1.05) contrast(1.02)';
+                this.style.zIndex = '5';
+                this.style.boxShadow = 
+                    '0 10px 30px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 255, 255, 0.1)';
+            });
+            
+            img.addEventListener('mouseleave', function(e) {
+                // Smooth return to original state
+                this.style.transform = 'scale(1)';
+                this.style.filter = 'brightness(1) contrast(1)';
+                this.style.zIndex = '0';
+                this.style.boxShadow = 'none';
+            });
+            
+            // Add very subtle movement based on mouse position
+            img.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                // Calculate offset for subtle parallax effect
+                const offsetX = ((x - centerX) / centerX) * 1;
+                const offsetY = ((y - centerY) / centerY) * 1;
+                
+                // Apply very subtle parallax effect
+                this.style.transform = `scale(1.03) translate(${offsetX}px, ${offsetY}px)`;
+            });
+        });
+
+        // Background animation
+        let time = 0;
+        function animateBackground() {
+            time += 0.002;
+            const background = document.querySelector('.ios-background');
+            const x = Math.sin(time) * 2;
+            const y = Math.cos(time * 0.7) * 2;
+            
+            if (background && background.style) {
+                background.style.backgroundPosition = `${x}% ${y}%`;
+            }
+            requestAnimationFrame(animateBackground);
+        }
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Start animations on load
+        window.addEventListener('load', () => {
+            animateBackground();
+            
+            // Animate elements on scroll into view
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe portfolio images for animation
+            document.querySelectorAll('.image-stack img').forEach(img => {
+                img.style.opacity = '0';
+                img.style.transform = 'translateY(20px)';
+                img.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(img);
+            });
+        });
+    </script>
+
+</body>
+</html>
